@@ -81,7 +81,7 @@ class BtPinPhoneClient(
   fun addCredit(accountCreditRequest: AccountCreditRequest): Mono<AccountCreditResponse> = getBtToken().flatMap { btAuthResponse ->
     btPinPhoneWebClient
       .post()
-      .uri("/pcs/AccountCredit")
+      .uri("/pcs/AccountCredittttt")
       .headers { it.setBearerAuth(btAuthResponse.accessToken) }
       .bodyValue(accountCreditRequest)
       .retrieve()
