@@ -50,8 +50,7 @@ class PrisonFinanceService(
 
   fun refundTransactionPhone(prisonId: String, offenderNo: String, amountPence: Long, cartId: String, transactionId: String): Transaction {
     val request = CreateTransaction(
-      // todo: change to PINS refund type
-      type = CreateTransaction.Type.REFND,
+      type = CreateTransaction.Type.PINS,
       description = REFUND_PHONE_TRANSACTION_DESCRIPTION.format(amountPence, transactionId),
       amount = amountPence,
       clientTransactionId = generateClientTransactionId(),

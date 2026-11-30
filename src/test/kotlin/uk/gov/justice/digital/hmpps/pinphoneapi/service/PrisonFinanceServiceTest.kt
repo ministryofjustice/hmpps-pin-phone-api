@@ -79,7 +79,7 @@ class PrisonFinanceServiceTest {
     )
 
     val request = captor.firstValue
-    assertEquals(CreateTransaction.Type.REFND, request.type)
+    assertEquals(CreateTransaction.Type.PINS, request.type)
     assertEquals("PINS, Crediting 500p, for refund of purchase of pin phone credit, PHONE debit transaction ID: 468198333", request.description)
     assertEquals(amountPence, request.amount)
     assertEquals(cartId, request.clientUniqueRef)
