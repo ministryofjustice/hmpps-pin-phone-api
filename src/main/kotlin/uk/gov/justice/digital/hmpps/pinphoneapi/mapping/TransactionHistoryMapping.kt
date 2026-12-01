@@ -6,8 +6,8 @@ import java.time.format.DateTimeFormatter
 
 fun SarRequestContent.toTransactionHistory() = TransactionHistory(
   date = orderCreatedAt?.format(DateTimeFormatter.ofPattern("d MMMM yyyy")) ?: "",
-  timer = orderCreatedAt?.format(DateTimeFormatter.ofPattern("h:mm a")) ?: "",
-  amount = amountInPounds,
+  time = orderCreatedAt?.format(DateTimeFormatter.ofPattern("h:mm a")) ?: "",
+  amount = "£$amountInPounds",
 )
 
 fun List<SarRequestContent>.toTransactionHistoryList(): List<TransactionHistory> = this.map { it.toTransactionHistory() }
