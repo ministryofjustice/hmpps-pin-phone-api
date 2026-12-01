@@ -26,7 +26,7 @@ import uk.gov.justice.digital.hmpps.pinphoneapi.service.transactions.Transaction
 )
 class TransactionController(private val transactionHistoryService: TransactionHistoryService) {
 
-  @GetMapping("/transaction-history/prisoners/{prisonerNumber}")
+  @GetMapping("/prisoner/{prisonerNumber}/transaction-history")
   @Operation(
     summary = "Get the pin phone transaction history for a prisoner",
     description = "Fetch the pin phone transaction history for a prisoner, returns empty list if there are no transaction associated with prisoner",
