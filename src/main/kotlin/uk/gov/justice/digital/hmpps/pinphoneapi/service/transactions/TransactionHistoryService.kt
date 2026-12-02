@@ -28,7 +28,7 @@ open class TransactionHistoryService(
     val from = yearMonth.atDay(1)
     val to = yearMonth.atEndOfMonth()
     log.info("Transaction history request for prisoner $prn")
-    val response = medusaStoreClient.getSarReport(prn, from, to)
+    val response = medusaStoreClient.getTransactionHistory(prn, from, to)
 
     log.info("Transaction history response for prisoner $prn")
 

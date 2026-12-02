@@ -32,7 +32,7 @@ class TransactionHistoryServiceTest {
   @Test
   fun `Get Transaction history for the prisoner`() {
     whenever(
-      medusaStoreClient.getSarReport(
+      medusaStoreClient.getTransactionHistory(
         "MDI",
         LocalDate.of(2025, 12, 1),
         LocalDate.of(2025, 12, 31),
@@ -82,7 +82,7 @@ class TransactionHistoryServiceTest {
     val to = yearMonth.atEndOfMonth()
 
     whenever(
-      medusaStoreClient.getSarReport(
+      medusaStoreClient.getTransactionHistory(
         "CKI",
         from,
         to,
