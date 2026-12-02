@@ -22,6 +22,8 @@ import uk.gov.justice.digital.hmpps.pinphoneapi.integration.HOLD_NUMBER
 import uk.gov.justice.digital.hmpps.pinphoneapi.integration.PRISONER_ID
 import uk.gov.justice.digital.hmpps.pinphoneapi.integration.PRISONER_NUMBER
 import uk.gov.justice.digital.hmpps.pinphoneapi.integration.TRANSACTION_ID
+import uk.gov.justice.digital.hmpps.pinphoneapi.service.PrisonFinanceService.Companion.CREATE_PHONE_TRANSACTION_DESCRIPTION
+import uk.gov.justice.digital.hmpps.pinphoneapi.service.PrisonFinanceService.Companion.REFUND_PHONE_TRANSACTION_DESCRIPTION
 
 class PrisonFinanceServiceTest {
 
@@ -51,7 +53,7 @@ class PrisonFinanceServiceTest {
 
     val request = captor.firstValue
     assertEquals(CreateTransaction.Type.PHONE, request.type)
-    assertEquals("PHONE, Debiting 500p, for purchase of pin phone credit", request.description)
+    assertEquals(CREATE_PHONE_TRANSACTION_DESCRIPTION, request.description)
     assertEquals(amountPence, request.amount)
     assertEquals(cartId, request.clientUniqueRef)
     assertEquals(expectedResponse, result)
@@ -80,7 +82,7 @@ class PrisonFinanceServiceTest {
 
     val request = captor.firstValue
     assertEquals(CreateTransaction.Type.PINS, request.type)
-    assertEquals("PINS, Crediting 500p, for refund of purchase of pin phone credit, PHONE debit transaction ID: 468198333", request.description)
+    assertEquals(REFUND_PHONE_TRANSACTION_DESCRIPTION, request.description)
     assertEquals(amountPence, request.amount)
     assertEquals(cartId, request.clientUniqueRef)
     assertEquals(expectedResponse, result)

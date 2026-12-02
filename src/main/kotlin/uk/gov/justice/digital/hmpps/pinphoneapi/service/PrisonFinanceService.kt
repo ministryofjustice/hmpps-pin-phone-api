@@ -33,14 +33,14 @@ class PrisonFinanceService(
     // new
     const val ON_CREATE_X_CLIENT_NAME = "PHONE"
     const val ON_REFUND_X_CLIENT_NAME = "REFUND-PHONE"
-    const val CREATE_PHONE_TRANSACTION_DESCRIPTION = "PHONE, Debiting %dp, for purchase of pin phone credit"
-    const val REFUND_PHONE_TRANSACTION_DESCRIPTION = "PINS, Crediting %dp, for refund of purchase of pin phone credit, PHONE debit transaction ID: %s"
+    const val CREATE_PHONE_TRANSACTION_DESCRIPTION = "Pin Phone Purchase"
+    const val REFUND_PHONE_TRANSACTION_DESCRIPTION = "Pin Phone Refund"
   }
 
   fun createTransactionPhone(prisonId: String, offenderNo: String, amountPence: Long, cartId: String): Transaction {
     val request = CreateTransaction(
       type = CreateTransaction.Type.PHONE,
-      description = CREATE_PHONE_TRANSACTION_DESCRIPTION.format(amountPence),
+      description = CREATE_PHONE_TRANSACTION_DESCRIPTION,
       amount = amountPence,
       clientTransactionId = generateClientTransactionId(),
       clientUniqueRef = cartId,
@@ -51,7 +51,7 @@ class PrisonFinanceService(
   fun refundTransactionPhone(prisonId: String, offenderNo: String, amountPence: Long, cartId: String, transactionId: String): Transaction {
     val request = CreateTransaction(
       type = CreateTransaction.Type.PINS,
-      description = REFUND_PHONE_TRANSACTION_DESCRIPTION.format(amountPence, transactionId),
+      description = REFUND_PHONE_TRANSACTION_DESCRIPTION,
       amount = amountPence,
       clientTransactionId = generateClientTransactionId(),
       clientUniqueRef = cartId,
