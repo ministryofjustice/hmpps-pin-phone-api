@@ -76,7 +76,6 @@ class TransactionHistoryServiceTest {
   @Test
   fun `Get empty Transaction history for the prisoner`() {
     val currentDate = LocalDate.now()
-
     val yearMonth = YearMonth.of(currentDate.year, currentDate.monthValue)
     val from = yearMonth.atDay(1)
     val to = yearMonth.atEndOfMonth()
