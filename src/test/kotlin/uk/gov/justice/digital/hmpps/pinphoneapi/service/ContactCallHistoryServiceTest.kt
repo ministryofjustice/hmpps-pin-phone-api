@@ -53,7 +53,7 @@ class ContactCallHistoryServiceTest {
       ),
     )
 
-    val result = service.processCallHistory(payload, "101")
+    val result = service.processContactCallHistory(payload, "101")
 
     assertThat(result.phoneNumber).isEqualTo("07700900001")
     assertThat(result.callHistory).containsExactly(
@@ -91,7 +91,7 @@ class ContactCallHistoryServiceTest {
       ),
     )
 
-    val result = service.processCallHistory(payload, "101")
+    val result = service.processContactCallHistory(payload, "101")
 
     assertThat(result.callHistory).containsExactly(
       ContactCallHistory(
@@ -122,7 +122,7 @@ class ContactCallHistoryServiceTest {
       ),
     )
 
-    val result = service.processCallHistory(payload, "101")
+    val result = service.processContactCallHistory(payload, "101")
 
     assertThat(result.phoneNumber).isNull()
     assertThat(result.callHistory).isEmpty()
@@ -136,7 +136,7 @@ class ContactCallHistoryServiceTest {
       callRecords = emptyList(),
     )
 
-    val result = service.processCallHistory(payload, "not-a-number")
+    val result = service.processContactCallHistory(payload, "not-a-number")
 
     assertThat(result.phoneNumber).isNull()
     assertThat(result.callHistory).isEmpty()
