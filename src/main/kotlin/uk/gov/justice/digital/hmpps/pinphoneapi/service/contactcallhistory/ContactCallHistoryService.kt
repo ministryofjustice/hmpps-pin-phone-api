@@ -8,8 +8,7 @@ import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 
 @Service
-class ContactCallHistoryService(
-) {
+class ContactCallHistoryService() {
 
   fun processContactCallHistory(payload: CallHistoryPayload, contactId: String): ContactCallHistoryResponse {
     val ukZone = ZoneId.of("Europe/London")
