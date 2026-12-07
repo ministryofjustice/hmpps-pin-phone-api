@@ -39,5 +39,5 @@ class ContactCallHistoryController(
       required = true,
     ) contactId: String,
     @RequestBody payload: CallHistoryPayload,
-  ) = contactCallHistoryService.processCallHistory(payload, contactId)
+  ) = contactCallHistoryService.processContactCallHistory(payload, contactId)
 }

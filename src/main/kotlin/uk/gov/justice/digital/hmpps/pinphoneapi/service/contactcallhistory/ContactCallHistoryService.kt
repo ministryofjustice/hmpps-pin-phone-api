@@ -11,7 +11,7 @@ import java.time.temporal.ChronoUnit
 class ContactCallHistoryService(
 ) {
 
-  fun processCallHistory(payload: CallHistoryPayload, contactId: String): ContactCallHistoryResponse {
+  fun processContactCallHistory(payload: CallHistoryPayload, contactId: String): ContactCallHistoryResponse {
     val ukZone = ZoneId.of("Europe/London")
     val targetContactId = contactId.toLongOrNull()
 
