@@ -1,4 +1,4 @@
-package uk.gov.justice.digital.hmpps.pinphoneapi.service.contactcallhistory;
+package uk.gov.justice.digital.hmpps.pinphoneapi.service.contactcallhistory
 
 import org.springframework.stereotype.Service
 import uk.gov.justice.digital.hmpps.pinphoneapi.mapping.callhistory.CallHistoryPayload
