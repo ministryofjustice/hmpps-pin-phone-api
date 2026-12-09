@@ -70,7 +70,7 @@ class TransactionHistoryServiceTest {
 
     assertNotNull(result)
 
-    assertEquals("£5", result[0].amount)
+    assertEquals("£5.00", result[0].amount)
   }
 
   @Test
