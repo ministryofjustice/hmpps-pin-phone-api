@@ -71,6 +71,11 @@ class BtPinPhoneCallRecordsService(
   private val btPinPhoneClient: BtPinPhoneClient,
 ) {
 
+  private fun generateReference(): String = UUID.randomUUID()
+    .toString()
+    .replace("-", "")
+    .take(20)
+
   /**
    * @param prisonerNumber The unique identifier for the prisoner
    * @param startDate Start of the search period
@@ -84,11 +89,9 @@ class BtPinPhoneCallRecordsService(
     pageSize: Int,
     pageNumber: Int,
   ): Mono<List<BtPinPhoneCallRecordDto>> {
-    val reference = UUID.randomUUID().toString().replace("-", "").take(20)
-
     val callRecordsMono = btPinPhoneClient.getCallRecords(
       BtCallRecordsRequest(
-        reference = reference,
+        reference = generateReference(),
         prisonerId = prisonerNumber,
         startDate = startDate,
         endDate = endDate,
@@ -99,7 +102,7 @@ class BtPinPhoneCallRecordsService(
 
     val contactsMono = btPinPhoneClient.getPrisonerContacts(
       btPinPhoneControlledNumbersRequest = BtPinPhoneControlledNumbersRequest(
-        reference,
+        generateReference(),
         prisonerNumber,
       ),
     )
