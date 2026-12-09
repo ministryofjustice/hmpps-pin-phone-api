@@ -119,7 +119,7 @@ class BtPinPhoneCallRecordsService(
         callRecords.map { record ->
           record.toDto(
             contactName = contactMap[record.id]?.name,
-            contactTypeDescription = contactMap[record.id]?.relationshipId?.toString()
+            contactTypeDescription = contactMap[record.id]?.relationshipId?.toString(),
           )
         }
       }
