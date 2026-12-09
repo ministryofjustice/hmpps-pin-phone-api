@@ -37,6 +37,6 @@ open class TransactionHistoryService(
       return emptyList()
     }
     // fetch only completed orders
-    return response.sarContent.orEmpty().filter { it.orderStatus?.value == "completed" }.toTransactionHistoryList()
+    return response.sarContent.orEmpty().sortedByDescending { it.orderCreatedAt }.filter { it.orderStatus?.value == "completed" }.toTransactionHistoryList()
   }
 }
