@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.digital.hmpps.pinphoneapi.service.callrecords.BtPinPhoneCallRecordsService
-import java.time.LocalDateTime
+import java.time.OffsetDateTime
 
 @RestController
 @Validated
@@ -45,21 +45,21 @@ class BtCallRecordsController(
     )
     prisonerNumber: String,
     @RequestParam
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @Parameter(
       description = "Start date for call history search",
-      example = "2026-11-01",
+      example = "2026-11-20T14:30:00Z",
       required = true,
     )
-    startDate: LocalDateTime,
+    startDate: OffsetDateTime,
     @RequestParam
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @Parameter(
       description = "End date for call history search",
-      example = "2026-11-30",
+      example = "2026-12-08T14:30:00Z",
       required = true,
     )
-    endDate: LocalDateTime,
+    endDate: OffsetDateTime,
     @RequestParam
     @Parameter(
       description = "Number of call history records to return per page",
