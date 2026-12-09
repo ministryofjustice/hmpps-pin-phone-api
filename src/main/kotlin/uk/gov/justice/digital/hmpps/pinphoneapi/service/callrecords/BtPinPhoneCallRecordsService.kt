@@ -87,6 +87,7 @@ class BtPinPhoneCallRecordsService(
     val reference = UUID.randomUUID()
       .toString()
       .replace("-", "")
+      .substring(0, 20)
 
     val callRecordsMono = btPinPhoneClient.getCallRecords(
       BtCallRecordsRequest(
