@@ -104,6 +104,13 @@ class BtPinPhoneClient(
       .bodyValue(btCallRecordsRequest)
       .retrieve()
       .bodyToMono<BtCallRecordsResponse>()
+      .doOnSuccess { response ->
+        logger.info(
+          "BT call history response for prisoner {}: {}",
+          btCallRecordsRequest.prisonerId,
+          response,
+        )
+      }
       .map { it.callRecords }
       .onErrorMap(WebClientResponseException::class.java) { ex ->
         val error = errorHandler.handleError(ex)
