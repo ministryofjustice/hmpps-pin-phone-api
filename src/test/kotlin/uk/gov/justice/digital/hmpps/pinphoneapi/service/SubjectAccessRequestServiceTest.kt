@@ -34,7 +34,7 @@ class SubjectAccessRequestServiceTest {
   @Test
   fun `Get SAR report for the prisoner`() {
     whenever(
-      medusaStoreClient.getSarReport(
+      medusaStoreClient.getTransactionHistory(
         "MDI",
         LocalDate.of(2026, 1, 1),
         LocalDate.of(2026, 1, 15),
@@ -79,7 +79,7 @@ class SubjectAccessRequestServiceTest {
   @Test
   fun `Get empty SAR report for the prisoner`() {
     whenever(
-      medusaStoreClient.getSarReport(
+      medusaStoreClient.getTransactionHistory(
         "CKI",
         LocalDate.of(2026, 1, 1),
         LocalDate.of(2026, 1, 15),
