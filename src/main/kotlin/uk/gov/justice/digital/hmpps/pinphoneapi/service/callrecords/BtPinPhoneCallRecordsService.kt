@@ -62,7 +62,7 @@ class BtPinPhoneCallRecordsService(
           .associateBy { it.id }
 
         callRecords.map { record ->
-          val contact = contactMap[record.id]
+          val contact = contactMap[record.id.toInt()]
 
           val relationship = contact?.let { BtRelationshipType.fromId(it.relationshipId) }
           record.toDto(

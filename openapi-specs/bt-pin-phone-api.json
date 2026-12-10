@@ -530,7 +530,7 @@
         "properties": {
           "id": {
             "type": "integer",
-            "format": "int32",
+            "format": "int64",
             "description": "Unique call record identifier"
           },
           "phoneNumber": {
