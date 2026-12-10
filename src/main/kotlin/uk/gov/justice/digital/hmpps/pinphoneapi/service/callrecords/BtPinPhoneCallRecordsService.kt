@@ -7,6 +7,7 @@ import uk.gov.justice.digital.hmpps.pinphoneapi.client.btPinPhoneClient.generate
 import uk.gov.justice.digital.hmpps.pinphoneapi.client.btPinPhoneClient.generated.BtPinPhoneControlledNumbersRequest
 import uk.gov.justice.digital.hmpps.pinphoneapi.mapping.prisonerenrichment.BtPinPhoneCallRecordDto
 import uk.gov.justice.digital.hmpps.pinphoneapi.mapping.prisonerenrichment.toDto
+import uk.gov.justice.digital.hmpps.pinphoneapi.service.pinphonecontacts.BtRelationshipType
 import java.time.LocalDate
 import java.util.UUID
 
@@ -117,9 +118,13 @@ class BtPinPhoneCallRecordsService(
           .associateBy { it.id }
 
         callRecords.map { record ->
+          val contact = contactMap[record.id]
+
+          val relationship = contact?.let { BtRelationshipType.fromId(it.relationshipId) }
           record.toDto(
-            contactName = contactMap[record.id]?.name,
-            contactTypeDescription = contactMap[record.id]?.relationshipId?.toString(),
+            contactName = contact?.name ?: "",
+            contactType = relationship?.category?.name,
+            contactTypeDescription = relationship?.description ?: "",
           )
         }
       }

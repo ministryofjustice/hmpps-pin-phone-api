@@ -4,6 +4,7 @@ import uk.gov.justice.digital.hmpps.pinphoneapi.client.btPinPhoneClient.generate
 import java.time.LocalDateTime
 
 fun CallRecord.toDto(
+  contactType: String?,
   contactName: String?,
   contactTypeDescription: String?,
 ) = BtPinPhoneCallRecordDto(
@@ -11,6 +12,7 @@ fun CallRecord.toDto(
   contactName = contactName,
   contactTypeDescription = contactTypeDescription,
   transactionStartTime = transactionStartTime,
+  contactType = contactType,
   duration = duration,
   costPence = costPence,
   balancePence = balancePence,
@@ -24,6 +26,7 @@ data class BtPinPhoneCallRecordDto(
   val costPence: Int,
   val balancePence: Int,
   val type: Int,
+  val contactType: String?,
   val contactName: String?,
   val contactTypeDescription: String?,
 )
