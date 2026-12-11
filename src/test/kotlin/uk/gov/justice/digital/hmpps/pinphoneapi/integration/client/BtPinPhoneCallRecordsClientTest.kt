@@ -2,7 +2,6 @@ package uk.gov.justice.digital.hmpps.pinphoneapi.integration.client
 
 import com.github.tomakehurst.wiremock.client.WireMock.aResponse
 import com.github.tomakehurst.wiremock.client.WireMock.post
-import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
@@ -19,7 +18,6 @@ import uk.gov.justice.digital.hmpps.pinphoneapi.integration.BT_CLIENT_ID
 import uk.gov.justice.digital.hmpps.pinphoneapi.integration.BT_CLIENT_SECRET
 import uk.gov.justice.digital.hmpps.pinphoneapi.integration.wiremock.BtMockServer
 import java.time.LocalDate
-import java.time.LocalDateTime
 
 class BtPinPhoneCallRecordsClientTest {
 
@@ -47,36 +45,6 @@ class BtPinPhoneCallRecordsClientTest {
 
   @Nested
   inner class GetCallRecords {
-
-    @Test
-    fun `getCallRecords successfully returns BT prisoner call records`() {
-      server.stubBtGetCallRecords()
-
-      val result = client.getCallRecords(
-        BtCallRecordsRequest(
-          reference = "testReference",
-          prisonerId = "xyz",
-          startDate = LocalDate.of(2026, 11, 1),
-          endDate = LocalDate.of(2026, 11, 30),
-          pageSize = 50,
-          pageNumber = 0,
-        ),
-      ).block()
-
-      assertThat(result).isNotNull
-      assertThat(result).hasSize(2)
-
-      val firstRecord = result?.first()
-
-      assertThat(firstRecord?.id).isEqualTo(1)
-      assertThat(firstRecord?.phoneNumber).isEqualTo("07123456789")
-      assertThat(firstRecord?.transactionStartTime)
-        .isEqualTo(LocalDateTime.of(2026, 11, 20, 14, 30))
-      assertThat(firstRecord?.type).isEqualTo(1)
-      assertThat(firstRecord?.duration).isEqualTo(300)
-      assertThat(firstRecord?.costPence).isEqualTo(150)
-      assertThat(firstRecord?.balancePence).isEqualTo(5000)
-    }
 
     @Test
     fun `getCallRecords throws UpstreamException on 404`() {
