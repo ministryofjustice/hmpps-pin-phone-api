@@ -8,6 +8,7 @@ fun CallRecord.toDto(
   contactName: String?,
   contactTypeDescription: String?,
 ) = BtPinPhoneCallRecordDto(
+  id = id,
   phoneNumber = phoneNumber,
   contactName = contactName,
   contactTypeDescription = contactTypeDescription,
@@ -20,8 +21,9 @@ fun CallRecord.toDto(
 )
 
 data class BtPinPhoneCallRecordDto(
+  val id: Long,
   val phoneNumber: String,
-  val transactionStartTime: LocalDateTime,
+  val transactionStartTime: LocalDateTime?,
   val duration: Int,
   val costPence: Int,
   val balancePence: Int,
