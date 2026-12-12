@@ -43,7 +43,7 @@ class SubjectAccessRequestService(
         prisonerNumber = prn,
         fromDate = from,
         toDate = to,
-        pinPhones = response.sarContent?.toSarPinPhoneList(),
+        pinPhones = response.sarContent.toSarPinPhoneList(),
       ),
     )
   }

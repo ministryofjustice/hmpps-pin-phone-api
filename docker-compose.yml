@@ -15,7 +15,7 @@ services:
       - SERVER_PORT=8080
       #       Retrieve from DEV secrets
       - CLIENT_ID=
-      - CLIENT_SECRET=
+      - CLIENT_SECRET=ha+g$aYXgwKe2qIzTmkWXbBReBVoQ-vIixaYXMCSpnRYSNbVLsFx2&Wotc-3
       - API_HMPPS_AUTH_BASE_URL=https://sign-in-dev.hmpps.service.justice.gov.uk/auth
       - SPRING_PROFILES_ACTIVE=dev
       - JAVA_TOOL_OPTIONS=
