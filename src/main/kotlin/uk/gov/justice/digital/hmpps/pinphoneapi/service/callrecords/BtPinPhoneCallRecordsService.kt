@@ -60,10 +60,10 @@ class BtPinPhoneCallRecordsService(
         val contactsResponse = tuple.t2
 
         val contactMap = contactsResponse.controlledNumbers
-          .associateBy { it.id }
+          .associateBy { it.phoneNumber }
 
         callRecords.map { record ->
-          val contact = contactMap[record.id.toInt()]
+          val contact = contactMap[record.phoneNumber]
 
           val relationship = contact?.let {
             BtRelationshipType.fromId(it.relationshipId)
