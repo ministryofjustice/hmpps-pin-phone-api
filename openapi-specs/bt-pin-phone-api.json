@@ -521,11 +521,12 @@
         "required": [
           "id",
           "phoneNumber",
-          "transactionStartTime",
+          "callTime",
           "type",
           "duration",
           "costPence",
-          "balancePence"
+          "balancePence",
+          "prisonCode"
         ],
         "properties": {
           "id": {
@@ -537,7 +538,7 @@
             "type": "string",
             "description": "Telephone number called"
           },
-          "transactionStartTime": {
+          "callTime": {
             "type": "string",
             "format": "date-time",
             "description": "Date and time the call started"
@@ -561,6 +562,10 @@
             "type": "integer",
             "format": "int32",
             "description": "Prisoner's balance after the call in pence"
+          },
+          "prisonCode": {
+            "type": "string",
+            "description": "Prison Code 4 letter initials"
           }
         }
       }

@@ -123,20 +123,22 @@ class BtMockServer : WireMockServer(WIREMOCK_PORT) {
                 {
                   "id":1,
                   "phoneNumber":"07123456789",
-                  "transactionStartTime":"2026-11-20T14:30:00Z",
+                  "callTime":"2026-11-20T14:30:00Z",
                   "type":1,
                   "duration":300,
                   "costPence":150,
-                  "balancePence":5000
+                  "balancePence":5000,
+                  "prisonCode":"DIHI"
                 },
                 {
                   "id":2,
                   "phoneNumber":"07000000000",
-                  "transactionStartTime":"2026-11-19T14:30:00Z",
+                  "callTime":"2026-11-19T14:30:00Z",
                   "type":2,
                   "duration":120,
                   "costPence":60,
-                  "balancePence":4940
+                  "balancePence":4940,
+                  "prisonCode":"DIHI"
                 }
               ]
             }
