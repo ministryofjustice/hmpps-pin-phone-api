@@ -92,7 +92,7 @@ class MedusaInternalClient(
     }
     .block()!!
 
-  fun getSarReport(prisonerId: String, fromDate: LocalDate?, toDate: LocalDate?): SarRequestResponse = medusaInternalClient
+  fun getTransactionHistory(prisonerId: String, fromDate: LocalDate?, toDate: LocalDate?): SarRequestResponse = medusaInternalClient
     .get()
     .uri { uriBuilder ->
       uriBuilder

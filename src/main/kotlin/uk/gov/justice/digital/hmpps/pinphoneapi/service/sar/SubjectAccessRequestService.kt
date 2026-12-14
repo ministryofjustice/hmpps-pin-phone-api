@@ -30,7 +30,7 @@ class SubjectAccessRequestService(
     val from = fromDate ?: LocalDate.EPOCH
     val to = toDate ?: LocalDate.now()
 
-    val response = medusaStoreClient.getSarReport(prn, from, to)
+    val response = medusaStoreClient.getTransactionHistory(prn, from, to)
 
     log.info("SAR: Returning SAR response for prisoner $prn, from $from to $to.")
 

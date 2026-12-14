@@ -121,5 +121,5 @@ class TestController(
     @RequestParam prisonerId: String,
     @RequestParam(required = false) fromDate: LocalDate?,
     @RequestParam(required = false) toDate: LocalDate?,
-  ): SarRequestResponse = medusaInternalClient.getSarReport(prisonerId, fromDate, toDate)
+  ): SarRequestResponse = medusaInternalClient.getTransactionHistory(prisonerId, fromDate, toDate)
 }
