@@ -16,52 +16,33 @@ import java.time.Duration
 
 @Configuration
 class WebClientConfiguration(
-  @param:Value("\${api.hmpps-auth.base-url}") private val hmppsAuthBaseUri: String,
-  @param:Value("\${api.hmpps-auth.timeout-ms:20s}") private val hmppsAuthHealthTimeout: Duration,
+  @param:Value($$"${api.hmpps-auth.base-url}") private val hmppsAuthBaseUri: String,
+  @param:Value($$"${api.hmpps-auth.timeout-ms:20s}") private val hmppsAuthHealthTimeout: Duration,
 
-  @param:Value("\${api.health-and-medication.base-url}") val healthAndMedicationBaseUri: String,
-  @param:Value("\${api.health-and-medication.timeout-ms:20s}") val healthAndMedicationTimeout: Duration,
+  @param:Value($$"${api.prisoner-search.base-url}") val prisonerSearchBaseUri: String,
+  @param:Value($$"${api.prisoner-search.timeout-ms:20s}") val prisonerSearchTimeout: Duration,
 
-  @param:Value("\${api.prisoner-search.base-url}") val prisonerSearchBaseUri: String,
-  @param:Value("\${api.prisoner-search.timeout-ms:20s}") val prisonerSearchTimeout: Duration,
+  @param:Value($$"${api.prisoner-adjudications.base-url}") val prisonerAdjudicationsBaseUri: String,
+  @param:Value($$"${api.prisoner-adjudications.timeout-ms:20s}") val prisonerAdjudicationsTimeout: Duration,
 
-  @param:Value("\${api.prisoner-adjudications.base-url}") val prisonerAdjudicationsBaseUri: String,
-  @param:Value("\${api.prisoner-adjudications.timeout-ms:20s}") val prisonerAdjudicationsTimeout: Duration,
+  @param:Value($$"${api.prisoner-incentives.base-url}") val prisonerIncentivesBaseUri: String,
+  @param:Value($$"${api.prisoner-incentives.timeout-ms:20s}") val prisonerIncentivesTimeout: Duration,
 
-  @param:Value("\${api.prisoner-incentives.base-url}") val prisonerIncentivesBaseUri: String,
-  @param:Value("\${api.prisoner-incentives.timeout-ms:20s}") val prisonerIncentivesTimeout: Duration,
+  @param:Value($$"${api.medusa.base-url}") val medusaBaseUri: String,
+  @param:Value($$"${api.medusa.timeout-ms:20s}") val medusaTimeout: Duration,
 
-  @param:Value("\${api.open-food-facts.base-url}") val openFoodFactsBaseUri: String,
-  @param:Value("\${api.open-food-facts.timeout-ms:20s}") val openFoodFactsTimeout: Duration,
+  @param:Value($$"${api.prison-api.base-url}") val prisonApiBaseUri: String,
+  @param:Value($$"${api.prison-api.timeout-ms:20s}") val prisonApiTimeout: Duration,
 
-  @param:Value("\${api.open-products-facts.base-url}") val openProductsFactsBaseUri: String,
-  @param:Value("\${api.open-products-facts.timeout-ms:20s}") val openProductsFactsTimeout: Duration,
+  @param:Value($$"${api.bt.base-url}") val btPinPhoneBaseUri: String,
 
-  @param:Value("\${api.medusa.base-url}") val medusaBaseUri: String,
-  @param:Value("\${api.medusa.timeout-ms:20s}") val medusaTimeout: Duration,
-
-  @param:Value("\${api.prison-api.base-url}") val prisonApiBaseUri: String,
-  @param:Value("\${api.prison-api.timeout-ms:20s}") val prisonApiTimeout: Duration,
-
-  @param:Value("\${api.bt.base-url}") val btPinPhoneBaseUri: String,
-
-  @param:Value("\${opa.url}") val opaBaseUri: String,
+  @param:Value($$"${opa.url}") val opaBaseUri: String,
 
   private val builder: WebClient.Builder,
 ) {
   @Bean
   @Suppress("MaxLineLength")
   fun hmppsAuthHealthWebClient(builder: WebClient.Builder): WebClient = builder.healthWebClient(hmppsAuthBaseUri, hmppsAuthHealthTimeout)
-
-  // todo: consider removing, not required for pin phone, but will be for canteen
-  @Bean
-  @Suppress("MaxLineLength")
-  fun prisonerHealthAndMedicationWebClient(authorizedClientManager: OAuth2AuthorizedClientManager) = builder.authorisedWebClient(
-    authorizedClientManager,
-    "hmpps-pin-phone-api",
-    healthAndMedicationBaseUri,
-    healthAndMedicationTimeout,
-  )
 
   @Bean
   @Suppress("MaxLineLength")
@@ -103,13 +84,6 @@ class WebClientConfiguration(
   @Bean
   @Suppress("MaxLineLength")
   fun medusaAdminWebClient(builder: WebClient.Builder): WebClient = builder.baseUrl(medusaBaseUri).build()
-
-  @Bean
-  fun openFoodFactsWebClient(builder: WebClient.Builder): WebClient = builder.baseUrl(openFoodFactsBaseUri).build()
-
-  @Bean
-  @Suppress("MaxLineLength")
-  fun openProductsFactsWebClient(builder: WebClient.Builder): WebClient = builder.baseUrl(openProductsFactsBaseUri).build()
 
   @Bean
   @Suppress("MaxLineLength")

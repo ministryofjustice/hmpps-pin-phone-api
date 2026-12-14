@@ -18,8 +18,8 @@ class PrisonFinanceIntegrationTest : IntegrationTestBase() {
       clientName = OFFENDER_ID,
     )
 
-    HmppsAuthApiExtension.Companion.hmppsAuth.stubGrantToken()
-    PrisonApiExtension.Companion.prisonApi.stubAddHold(PRISONER_ID, OFFENDER_ID)
+    HmppsAuthApiExtension.hmppsAuth.stubGrantToken()
+    PrisonApiExtension.prisonApi.stubAddHold(PRISONER_ID, OFFENDER_ID)
 
     webTestClient.post()
       .uri("/api/finance/prisons/{prisonId}/offenders/{offenderNo}/addHold/{cartId}", PRISONER_ID, OFFENDER_ID, CART_ID)
@@ -42,8 +42,8 @@ class PrisonFinanceIntegrationTest : IntegrationTestBase() {
     )
     val errorMessage = "Insufficient funds"
 
-    HmppsAuthApiExtension.Companion.hmppsAuth.stubGrantToken()
-    PrisonApiExtension.Companion.prisonApi.stubAddHoldFailure(PRISONER_ID, OFFENDER_ID, 400, errorMessage)
+    HmppsAuthApiExtension.hmppsAuth.stubGrantToken()
+    PrisonApiExtension.prisonApi.stubAddHoldFailure(PRISONER_ID, OFFENDER_ID, 400, errorMessage)
 
     webTestClient.post()
       .uri("/api/finance/prisons/{prisonId}/offenders/{offenderNo}/addHold/{cartId}", PRISONER_ID, OFFENDER_ID, CART_ID)
@@ -57,8 +57,8 @@ class PrisonFinanceIntegrationTest : IntegrationTestBase() {
 
   @Test
   fun `releaseHold - successfully releases a hold`() {
-    HmppsAuthApiExtension.Companion.hmppsAuth.stubGrantToken()
-    PrisonApiExtension.Companion.prisonApi.stubReleaseHold(PRISONER_ID, OFFENDER_ID, HOLD_NUMBER)
+    HmppsAuthApiExtension.hmppsAuth.stubGrantToken()
+    PrisonApiExtension.prisonApi.stubReleaseHold(PRISONER_ID, OFFENDER_ID, HOLD_NUMBER)
 
     webTestClient.post()
       .uri(
@@ -77,8 +77,8 @@ class PrisonFinanceIntegrationTest : IntegrationTestBase() {
   @Test
   fun `releaseHold - returns 400 when release fails`() {
     val errorMessage = "Hold not found"
-    HmppsAuthApiExtension.Companion.hmppsAuth.stubGrantToken()
-    PrisonApiExtension.Companion.prisonApi.stubReleaseHoldFailure(
+    HmppsAuthApiExtension.hmppsAuth.stubGrantToken()
+    PrisonApiExtension.prisonApi.stubReleaseHoldFailure(
       PRISONER_ID,
       OFFENDER_ID,
       HOLD_NUMBER,
@@ -110,8 +110,8 @@ class PrisonFinanceIntegrationTest : IntegrationTestBase() {
       removeClientUniqueReference = "test-remove-ref",
       createClientUniqueReference = "test-create-ref",
     )
-    HmppsAuthApiExtension.Companion.hmppsAuth.stubGrantToken()
-    PrisonApiExtension.Companion.prisonApi.stubRelaseHoldAndCreateTransaction(PRISONER_ID, OFFENDER_ID, HOLD_NUMBER)
+    HmppsAuthApiExtension.hmppsAuth.stubGrantToken()
+    PrisonApiExtension.prisonApi.stubRelaseHoldAndCreateTransaction(PRISONER_ID, OFFENDER_ID, HOLD_NUMBER)
 
     webTestClient.post()
       .uri(
@@ -139,8 +139,8 @@ class PrisonFinanceIntegrationTest : IntegrationTestBase() {
       createClientUniqueReference = "test-create-ref",
     )
     val errorMessage = "Transaction creation failed"
-    HmppsAuthApiExtension.Companion.hmppsAuth.stubGrantToken()
-    PrisonApiExtension.Companion.prisonApi.stubRelaseHoldAndCreateTransactionFailure(
+    HmppsAuthApiExtension.hmppsAuth.stubGrantToken()
+    PrisonApiExtension.prisonApi.stubRelaseHoldAndCreateTransactionFailure(
       PRISONER_ID,
       OFFENDER_ID,
       HOLD_NUMBER,

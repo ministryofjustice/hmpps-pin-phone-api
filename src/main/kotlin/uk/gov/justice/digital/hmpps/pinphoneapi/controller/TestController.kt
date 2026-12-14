@@ -28,9 +28,7 @@ import uk.gov.justice.digital.hmpps.pinphoneapi.client.prisonfinance.generated.A
 import uk.gov.justice.digital.hmpps.pinphoneapi.client.prisonfinance.generated.HoldDetails
 import uk.gov.justice.digital.hmpps.pinphoneapi.client.prisonfinance.generated.ReleaseHoldAndCreateTransaction
 import uk.gov.justice.digital.hmpps.pinphoneapi.client.prisonfinance.generated.Transaction
-import uk.gov.justice.digital.hmpps.pinphoneapi.client.productenrichment.dto.ProductDetailsResponse
 import uk.gov.justice.digital.hmpps.pinphoneapi.service.PrisonFinanceService
-import uk.gov.justice.digital.hmpps.pinphoneapi.service.ProductEnrichmentInfoService
 import java.time.LocalDate
 
 @RestController
@@ -38,17 +36,10 @@ import java.time.LocalDate
 @PreAuthorize("hasRole('ROLE_PIN_PHONE_CREDIT_API')")
 @Profile("dev", "test")
 class TestController(
-  private val productEnrichmentInfoService: ProductEnrichmentInfoService,
   private val btPinPhoneTestSupportClient: BtPinPhoneTestSupportClient,
   private val prisonFinanceService: PrisonFinanceService,
   private val medusaInternalClient: MedusaInternalClient,
 ) {
-
-  // Product endpoints
-  @GetMapping("/product/{ean}")
-  fun getProduct(
-    @PathVariable ean: String,
-  ): Mono<ProductDetailsResponse> = productEnrichmentInfoService.getProductEnrichmentDetails(ean)
 
   // BT endpoints
   @Operation(summary = "Get BT auth token")
