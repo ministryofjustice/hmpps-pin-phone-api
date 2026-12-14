@@ -31,10 +31,13 @@ bt:
 admin-email: test@test.com
 admin-password: test-password
 
+
 springdoc:
   api-docs:
     enabled: true
   swagger-ui:
+    tags-sorter: alpha
+    operations-sorter: alpha
     enabled: true
 
 flipt:

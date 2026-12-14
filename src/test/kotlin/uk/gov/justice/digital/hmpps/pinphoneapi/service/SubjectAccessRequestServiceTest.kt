@@ -71,7 +71,7 @@ class SubjectAccessRequestServiceTest {
     )
 
     assertNotNull(result)
-    val sarContent = assertInstanceOf(SubjectAccessResponseData::class.java, result!!.content)
+    val sarContent = assertInstanceOf(SubjectAccessResponseData::class.java, result.content)
 
     assertEquals("MDI", sarContent.prisonerNumber)
   }
