@@ -4,7 +4,7 @@ import uk.gov.justice.digital.hmpps.pinphoneapi.client.btPinPhoneClient.generate
 import uk.gov.justice.digital.hmpps.pinphoneapi.service.pinphonecontacts.BtRelationshipType
 
 fun ControlledNumber.toContactDto(prisonerId: String): BtPinPhoneContactDto {
-  val relationship = BtRelationshipType.fromId(relationshipId)
+  val relationship =  BtRelationshipType.fromId(relationshipId)
   return BtPinPhoneContactDto(
     prisonerId = prisonerId,
     id = id,
