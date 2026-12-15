@@ -3,17 +3,12 @@ info.app:
   version: 1.0
 
 spring:
-  jackson:
-    datatype:
-      enum:
-        READ_UNKNOWN_ENUM_VALUES_AS_NULL: true
+
   application:
     name: hmpps-pin-phone-api
 
-  #  This jackson configuration is only applied for java.util.Date.
-  #  It is ignored for LocalDateTime, and therefore unnecessary for most projects
-  #  jackson:
-  #    date-format: "yyyy-MM-dd HH:mm:ss"
+  jackson:
+    date-format: "yyyy-MM-dd HH:mm:ss"
 
   security:
     oauth2:
@@ -78,9 +73,9 @@ springdoc:
   api-docs:
     enabled: false
   swagger-ui:
+    tags-sorter: alpha
+    operations-sorter: alpha
     enabled: false
-    version: 5.34.0
-
 
 opa:
   url: http://localhost:8181
